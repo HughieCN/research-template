@@ -21,12 +21,19 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
+minversion = "8.0"
 pythonpath = ["."]
 testpaths = ["tests"]
+addopts = ["-ra", "--strict-config", "--strict-markers"]
 
 [tool.ruff]
 line-length = 100
+src = ["src"]
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "RUF002", # 中文文档字符串中允许使用中文标点。
+    "RUF003", # 中文注释中允许使用中文标点。
+]
