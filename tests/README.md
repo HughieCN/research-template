@@ -10,4 +10,4 @@
 
 测试不应依赖个人电脑上的固定路径或未说明的本地数据。需要运行测试时，在项目根目录执行 `uv run pytest`。
 
-`unit/test_template.py` 是模板自检，用来确认模板自身的 Python 版本声明一致。新项目 fork 后可以按自己的 Python 版本策略修改或删除它。
+`unit/test_template.py` 是模板自检，用来确认 Python 版本声明一致，并验证 `src/` 下的源码包已安装到当前虚拟环境。新项目 fork 后可以按自己的 Python 版本策略修改或删除它。

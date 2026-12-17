@@ -4,7 +4,7 @@ Research Template for Data-Driven Projects
 
 这是一个通用的研究项目模板，用于组织数据、分析代码、研究文档和可复现结果。它适合实证研究、数据分析和需要多人协作的研究项目。
 
-本模板不是一个需要安装后发布的 Python package。它提供的是一个清晰的项目结构，以及 Python、uv、测试和代码检查的基础配置。
+本模板不以发布和分发 Python package 为目标，但会将 `src/` 下的 `features`、`research`、`utils` 包安装到当前虚拟环境（editable install），以便代码和测试使用稳定的包导入路径。它同时提供清晰的项目结构，以及 Python、uv、测试和代码检查的基础配置。
 
 ## 如何阅读一个使用本模板的项目
 
@@ -26,7 +26,7 @@ Research Template for Data-Driven Projects
 2. 输入新项目的仓库名称。
 3. 创建新仓库并 clone 到本地。
 4. 修改新项目的 README 标题和项目简介。
-5. 修改 `pyproject.toml` 中的项目名称和描述。
+5. 根据研究需要调整 `src/` 下的包结构，并在 `pyproject.toml` 中同步包发现配置。
 
 ### 下载后在本地使用
 
@@ -34,6 +34,7 @@ Research Template for Data-Driven Projects
 
 - `README.md` 的标题和项目简介；
 - `pyproject.toml` 中的 `name` 和 `description`；
+- `src/` 下的包结构，以及 `pyproject.toml` 中对应的包发现规则；
 - 与具体项目有关的 `AGENTS.md` 内容；
 - 不适用于新项目的示例配置和说明。
 
@@ -46,7 +47,7 @@ data/         外部输入、处理中间数据、分析就绪数据和结果素
 docs/         数据说明、研究设计和文献笔记。
 outputs/      完整的 LaTeX 包装器；编译产物位于 outputs/out/。
 scripts/      探索性或一次性脚本。
-src/          需要复用和测试的研究代码。
+src/          Python 源码根目录；包含 features、research、utils 包。
 tests/        用于检查可复用代码的测试。
 ```
 
@@ -64,7 +65,7 @@ tests/        用于检查可复用代码的测试。
 uv sync
 ```
 
-`uv sync` 只负责准备项目环境，不代表已经运行了研究流程。它会把 `.venv` 精确对齐到 `uv.lock`：添加分析依赖请使用 `uv add pandas`，直接 `pip install` 进 `.venv` 的包会在下一次 `uv sync` 时被移除。实际项目应在有可运行代码后，在本 README 或相关脚本中补充具体运行顺序。
+`uv sync` 负责准备项目环境，并将 `src/` 下的项目包以 editable 模式安装到项目虚拟环境；它不代表已经运行了研究流程。它会把 `.venv` 精确对齐到 `uv.lock`：添加分析依赖请使用 `uv add pandas`，直接 `pip install` 进 `.venv` 的包会在下一次 `uv sync` 时被移除。实际项目应在有可运行代码后，在本 README 或相关脚本中补充具体运行顺序。
 
 常用检查命令：
 

@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "research-template"
 version = "0.1.0"
@@ -6,6 +10,10 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
 [dependency-groups]
 dev = [
     "pytest>=8.0",
@@ -13,7 +21,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "."]
+pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.ruff]
